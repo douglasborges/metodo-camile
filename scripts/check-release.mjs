@@ -1,0 +1,25 @@
+import assert from 'node:assert/strict';
+import {readFile,readdir} from 'node:fs/promises';
+import {VERSION,initialState,SUBJECTS} from '../src/imbituba-state.js';
+import {STUDY_CYCLE,CYCLE_SLOT_MINUTES} from '../src/imbituba-cycle.js';
+const read=path=>readFile(path,'utf8');
+const version=JSON.parse(await read('dist/version.json'));
+assert.equal(version.build,VERSION);
+assert.equal(CYCLE_SLOT_MINUTES,60);
+assert.deepEqual(STUDY_CYCLE,['port','dad','ti-ima','dcon','port','dcon','rl-ima','dad']);
+assert.equal(SUBJECTS.length,5);
+const shell=await read('dist/index.html');
+assert.match(shell,/imbituba-app\.js/);
+assert.match(shell,/Camile Keller/);
+assert.doesNotMatch(shell,/IMA-SC|CGU|FURB|Metas IMA|30h/);
+const manifest=await read('dist/manifest.webmanifest');
+assert.doesNotMatch(manifest,/IMA|CGU|FURB/);
+const expected=['imbituba-app.js','imbituba-state.js','imbituba-cycle.js',
+ 'imbituba-info-catalog.js','imbituba-laws.js','veon-combo-catalog.js','dcon-programacao-20261103.js'].sort();
+assert.deepEqual((await readdir('dist/src')).sort(),expected);
+assert.equal(initialState().sessions.length,0,'O pacote público não contém o diário pessoal.');
+const sync=await read('dist/drive-sync.js');
+for(const identity of ['metodo-et:camile:v1','Metodo ET - Camile - Dados.json','camile-cloud-v1']) assert.ok(sync.includes(identity));
+assert.ok(!((await readdir('dist')).includes('data')));
+assert.match(await read('dist/src/imbituba-app.js'),/O QUE ESTUDAR AGORA/);
+console.log('Pacote conferido: foco, oito passagens, progresso inicial, fontes e identidade Drive preservados.');

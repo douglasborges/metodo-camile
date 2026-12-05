@@ -136,10 +136,10 @@ test('backup legado é preservado na origem e dados ativos excluem outras seleç
 });
 test('site ativo não carrega roteiros nem catálogos da CGU',()=>{
  const html=fs.readFileSync(new URL('../index.html',import.meta.url),'utf8');
- assert.match(html,/src\/ima-only-app\.js/);
+ assert.match(html,/src\/imbituba-app\.js/);
  assert.doesNotMatch(html,/<a[^>]+href="#(?:today|priorities|cgu-check|cgu-planning)"/);
  assert.doesNotMatch(html,/<script[^>]+src="\.\/src\/app\.js/);
- assert.doesNotMatch(html,/CGU|7 Fontes|Andresan/);
+ assert.doesNotMatch(html,/CGU|7 Fontes|Andresan|IMA-SC|FURB/);
 });
 
 test('videoaulas Thallius concluídas prevalecem sobre equivalências herdadas',()=>{

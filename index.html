@@ -7,27 +7,19 @@
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="apple-mobile-web-app-title" content="Camile ET">
-  <meta name="application-name" content="Camile ET">
-  <title>Método ET · Camile · IMA-SC · v3.2.2</title>
-  <meta name="metodo-et-build" content="3.2.2-ima-pausa-afo-exatas-20261118">
-  <link rel="icon" type="image/svg+xml" href="./assets/camile-sunflower.svg?v=3.2.2-ima-pausa-afo-exatas-20261118">
-  <link rel="apple-touch-icon" href="./assets/camile-sunflower.svg?v=3.2.2-ima-pausa-afo-exatas-20261118">
-  <link rel="manifest" href="./manifest.webmanifest?v=3.2.2-ima-pausa-afo-exatas-20261118">
-  <link rel="stylesheet" href="./styles.css?v=3.2.2-ima-pausa-afo-exatas-20261118">
-  <link rel="stylesheet" href="./drive-sync.css?v=3.2.2-ima-pausa-afo-exatas-20261118">
-  <link rel="stylesheet" href="./ima-only.css?v=3.2.2-ima-pausa-afo-exatas-20261118">
-  <style>
-    .app-footer{padding-top:24px}
-    .brand.brand-lockup{display:block;width:100%;padding:0;margin:0;text-decoration:none;line-height:0}
-    .brand.brand-lockup img{display:block;width:100%;height:auto;aspect-ratio:3 / 1;object-fit:contain;object-position:center;border-radius:12px;box-shadow:0 0 18px rgba(216,184,255,.10)}
-    @media(max-width:1100px){.brand.brand-lockup img{border-radius:10px}}
-    @media(max-width:720px){.app-footer{padding-top:20px}.sidebar .brand.brand-lockup{display:none}}
-  </style>
+  <meta name="apple-mobile-web-app-title" content="Camile Keller">
+  <meta name="application-name" content="Camile Keller">
+  <title>Camile Keller · Câmara de Imbituba · v4.0.0</title>
+  <meta name="metodo-et-build" content="4.0.0-imbituba-20261204">
+  <link rel="icon" type="image/svg+xml" href="./assets/camile-sunflower.svg?v=4.0.0-imbituba-20261204">
+  <link rel="apple-touch-icon" href="./assets/camile-sunflower.svg?v=4.0.0-imbituba-20261204">
+  <link rel="manifest" href="./manifest.webmanifest?v=4.0.0-imbituba-20261204">
+  <link rel="stylesheet" href="./imbituba.css?v=4.0.0-imbituba-20261204">
+  <link rel="stylesheet" href="./drive-sync.css?v=4.0.0-imbituba-20261204">
   <script>
     // Atualizador da PWA: a versão instalada consulta um marcador sem cache.
     (() => {
-      const CURRENT_BUILD = '3.2.2-ima-pausa-afo-exatas-20261118';
+      const CURRENT_BUILD = '4.0.0-imbituba-20261204';
       window.__METODO_ET_BUILD__ = CURRENT_BUILD;
       async function checkLatestBuild() {
         try {
@@ -77,31 +69,30 @@
 <body>
   <a class="skip" href="#main">Pular para o conteúdo</a>
   <aside class="sidebar">
-    <a class="brand brand-lockup" href="#ima" aria-label="Método ET · Estudos da Camile · IMA SC">
-      <img src="./assets/camile-brand.svg?v=3.2.2-ima-pausa-afo-exatas-20261118" width="594" height="198" alt="Método ET · Estudos da Camile · IMA-SC">
+    <a class="brand" href="#home" aria-label="Camile Keller — Câmara de Imbituba">
+      <img src="./assets/camile-sunflower.svg" alt="" width="45" height="45">
+      <span><strong>Camile Keller</strong><small>Câmara de Imbituba</small></span>
     </a>
-    <div class="focus"><span class="dot"></span> MISSÃO IMA-SC <small>Analista Administrativo · FURB</small></div>
+    <p class="sidebar-label">MEU ESPAÇO DE ESTUDOS</p>
     <nav aria-label="Navegação principal">
-      <a href="#ima">◉ <span>Painel IMA-SC</span></a>
-      <a href="#subjects">▤ <span>Disciplinas e aulas</span></a>
-      <a href="#planning">↻ <span>Metas IMA</span></a>
-      <a href="#coverage">▥ <span>Edital × Aulas</span></a>
-      <a href="#history">◴ <span>Diário IMA</span></a>
-      <a href="#legislation">§ <span>Legislação extra</span></a>
-      <a href="#data">⇅ <span>Dados e backup</span></a>
+      <a href="#home"><span class="nav-icon" aria-hidden="true">◉</span><span>Meu ciclo</span></a>
+      <a href="#subjects"><span class="nav-icon" aria-hidden="true">▤</span><span>Disciplinas e aulas</span></a>
+      <a href="#legislation"><span class="nav-icon" aria-hidden="true">§</span><span>Lei seca</span></a>
+      <a href="#reviews"><span class="nav-icon" aria-hidden="true">↻</span><span>Revisões</span></a>
+      <a href="#history"><span class="nav-icon" aria-hidden="true">◴</span><span>Histórico</span></a>
+      <a href="#data"><span class="nav-icon" aria-hidden="true">⇅</span><span>Dados e backup</span></a>
     </nav>
-    <footer><strong>Constância constrói aprovação.</strong></footer>
+    <div class="sidebar-note"><b>Seu próximo passo importa.</b>Um ciclo de cada vez.<br>Uma conquista para a vida.</div>
   </aside>
   <div class="workspace">
-    <header class="topbar"><span id="date-label"></span><span class="pill">PÓS-EDITAL · IMA-SC 2026/2027 <i></i></span></header>
+    <header class="topbar"><span id="date-label"></span><span class="pill">PRÉ-EDITAL · FAFIPA</span></header>
     <main id="main" tabindex="-1"><p>Preparando seu espaço de estudo…</p></main>
-    <footer class="app-footer"><div class="footer-message"><p class="footer-title"><strong>Bem-vida, Camile, Analista do IMA-SC, aprovada em 1º lugar!</strong></p><p class="footer-detail">Meta semanal 30h. AFO e Exatas pausadas temporariamente, sem apagar dados. Legislação seca extraciclo.</p></div></footer>
     <div id="notice" role="status" aria-live="polite"></div>
   </div>
-  <dialog id="modal"><div id="modal-body"></div><button class="close secondary" id="close-modal" aria-label="Fechar janela">Fechar</button></dialog>
-
-  <script type="module" src="./src/ima-only-app.js?v=3.2.2-ima-pausa-afo-exatas-20261118"></script>
-  <script src="./drive-sync.js?v=3.2.2-ima-pausa-afo-exatas-20261118" defer></script>
-  <script src="./drive-sync-ui.js?v=3.2.2-ima-pausa-afo-exatas-20261118" defer></script>
+  <footer class="app-footer"><p><strong>Vida, eu amo vc! Confio e acredito na sua capacidade! Vc é uma vencedora!</strong></p><p>Camile Keller · Analista Legislativo · Câmara de Imbituba</p></footer>
+  <dialog id="modal"><div id="modal-body"></div><button type="button" class="close secondary" id="close-modal" aria-label="Fechar janela">Fechar</button></dialog>
+  <script type="module" src="./src/imbituba-app.js?v=4.0.0-imbituba-20261204"></script>
+  <script src="./drive-sync.js?v=4.0.0-imbituba-20261204" defer></script>
+  <script src="./drive-sync-ui.js?v=4.0.0-imbituba-20261204" defer></script>
 </body>
 </html>

@@ -1,4 +1,4 @@
-name: Publicar Método Camile · Somente IMA
+name: Publicar Camile Keller · Câmara de Imbituba
 
 on:
   push:
@@ -26,44 +26,16 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Testes unitários e regressão
+      - name: Testes de regressão, progresso e sincronização
         run: npm test
-      - name: Build somente IMA
+      - name: Build Câmara de Imbituba
         run: npm run build
-      - name: Validar publicação sem CGU e fornecedores excluídos
-        run: |
-          set -e
-          grep -q "3.2.2-ima-pausa-afo-exatas-20261118" dist/index.html
-          grep -q "ima-only-app.js" dist/index.html
-          grep -q "Metas IMA" dist/index.html
-          grep -q "Thallius" dist/src/ima-only-state.js
-          grep -q "O QUE ESTUDAR AGORA" dist/src/ima-only-app.js
-          grep -q "cycleSnapshot" dist/src/ima-continuous-cycle.js
-          grep -q "DEFAULT_PAUSED_SUBJECT_IDS" dist/src/ima-continuous-cycle.js
-          grep -q "PAUSADA" dist/src/ima-only-app.js
-          grep -q "preserveVerifiedCamileProgress" dist/src/ima-only-state.js
-          grep -q "historicalStudy" dist/src/ima-progress-validated-20261115.js
-          grep -q "Diego Carvalho" dist/src/ima-only-state.js
-          grep -q "Guilherme Tomasoni" dist/src/ima-only-state.js
-          grep -q "André Rocha" dist/src/ima-only-state.js
-          grep -q "Marcello Giulian" dist/src/ima-only-state.js
-          grep -q "Bem-vida, Camile" dist/index.html
-          grep -q "metodo-et:camile:v1" dist/drive-sync.js
-          grep -q "Metodo ET - Camile - Dados.json" dist/drive-sync.js
-          grep -q "camile-cloud-v1" dist/drive-sync.js
-          grep -q "242070309786-1rn9vsc4fo0coaq3e3mptrlf1m9f0kt3.apps.googleusercontent.com" dist/drive-sync.js
-          test ! -f dist/src/app.js
-          test ! -f dist/src/cgu-final-runtime.js
-          test ! -f dist/src/portugues-andresan-catalog.js
-          test ! -f dist/data/initial-state.json
-          if grep -Eiq 'CGU|7 Fontes|Andresan' dist/index.html dist/manifest.webmanifest; then
-            echo "Referência ao concurso antigo no shell publicado."
-            exit 1
-          fi
+      - name: Conferir pacote publicado
+        run: node scripts/check-release.mjs
       - name: Empacotar site
         uses: actions/upload-pages-artifact@v3
         with:
           path: dist
-      - name: Publicar
+      - name: Publicar no endereço existente
         id: deployment
         uses: actions/deploy-pages@v4

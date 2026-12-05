@@ -1,7 +1,7 @@
 {
-  "name": "Método ET · Camile · IMA-SC",
-  "short_name": "Camile · IMA",
-  "description": "Preparação IMA-SC Analista Administrativo — curso principal Thallius, Português Marcello, metas 30h, legislação extraciclo.",
+  "name": "Camile Keller · Câmara de Imbituba",
+  "short_name": "Camile Keller",
+  "description": "Analista Legislativo · FAFIPA · Ciclo contínuo de 60 minutos, três leituras e revisões diárias.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
@@ -10,18 +10,18 @@
     "minimal-ui",
     "browser"
   ],
-  "background_color": "#160f20",
+  "background_color": "#110e18",
   "theme_color": "#7c3aed",
   "orientation": "any",
   "icons": [
     {
-      "src": "./assets/camile-sunflower.svg?v=3.2.2-ima-pausa-afo-exatas-20261118",
+      "src": "./assets/camile-sunflower.svg?v=4.0.0-imbituba-20261204",
       "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "any"
     },
     {
-      "src": "./assets/camile-sunflower.svg?v=3.2.2-ima-pausa-afo-exatas-20261118",
+      "src": "./assets/camile-sunflower.svg?v=4.0.0-imbituba-20261204",
       "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "maskable"
@@ -29,14 +29,14 @@
   ],
   "shortcuts": [
     {
-      "name": "Painel IMA",
-      "short_name": "IMA",
-      "url": "./#ima"
+      "name": "Meu ciclo",
+      "short_name": "Ciclo",
+      "url": "./#home"
     },
     {
-      "name": "Metas IMA",
-      "short_name": "Metas",
-      "url": "./#planning"
+      "name": "Revisões",
+      "short_name": "Revisões",
+      "url": "./#reviews"
     },
     {
       "name": "Dados e backup",
