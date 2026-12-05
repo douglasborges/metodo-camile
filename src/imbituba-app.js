@@ -3,7 +3,7 @@ import {
   activeUnits, getUnit, nextLessons, setPart, setTheory, setPortugueseTopic,
   appendSession, isoToday, formatMinutes, lawPlan, setLawCheck,
   reviewChecklist, setReview, mergeBackup
-} from './imbituba-state.js';
+} from './imbituba-state.js?v=4.0.1-imbituba-progresso-20261205';
 import {cycleSnapshot, advanceCycle} from './imbituba-cycle.js';
 
 const $ = selector => document.querySelector(selector);

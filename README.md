@@ -1,6 +1,6 @@
 # Camile Keller · Câmara de Imbituba
 
-**Versão 4.0.0 — `4.0.0-imbituba-20261204`.** Preparação de Camile Keller para Analista Legislativo da Câmara de Imbituba, banca FAFIPA, em fase pré-edital conforme o planejamento definido pelo usuário.
+**Versão 4.0.1 — `4.0.1-imbituba-progresso-20261205`.** Preparação de Camile Keller para Analista Legislativo da Câmara de Imbituba, banca FAFIPA, em fase pré-edital conforme o planejamento definido pelo usuário.
 
 Aplicação: https://douglasborges.github.io/metodo-camile/
 
