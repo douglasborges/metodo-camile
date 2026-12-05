@@ -4,7 +4,8 @@ import {INFO_UNITS,INFO_LEGACY_UNIT_MAP} from './imbituba-info-catalog.js';
 import {LAW_CATALOG,LAW_GROUPS} from './imbituba-laws.js';
 import {migrateCycle,cycleSnapshot,creditCycleSession} from './imbituba-cycle.js';
 
-export const VERSION='4.0.0-imbituba-20261204';
+export const VERSION='4.0.1-imbituba-progresso-20261205';
+export const CONFIRMED_BACKUP_VERSION='camile-confirmed-progress-20261204-v1';
 export const OLD_STORAGE_KEY='metodo-et:camile:v1';
 export const ARCHIVE_KEY='metodo-et:camile:backup-before-imbituba-20261204';
 export const FOCUS='1º lugar na Câmara de Imbituba, Camile Keller!';
@@ -96,6 +97,31 @@ function seedProgress(subjects){
  const a4=find('dcon','dcon-u-2');a4.theoryDone=true;a4.exerciseVideoDone=true;a4.parts.forEach(p=>p.done=true);
  const a5=find('dcon','ESTRATEGIA-DCON-05');a5.parts.slice(0,3).forEach(p=>p.done=true);a5.blocksCompleted=3;a5.completedBlocks=[1,2,3];
 }
+function applyConfirmedBackup(subjects){
+ const catalog=catalogue();
+ const baseline=SUBJECTS.map(([id])=>({id,units:copy(catalog[id])}));
+ seedProgress(baseline);
+ for(const subject of subjects){
+  const confirmed=baseline.find(row=>row.id===subject.id);
+  for(const unit of subject.units){
+   const reference=confirmed?.units.find(row=>row.id===unit.id);
+   // Uma edição explícita nesta versão sempre prevalece sobre a confirmação antiga.
+   if(!reference||unit.progressEditedAt)continue;
+   if(reference.theoryDone){unit.theoryDone=true;unit.theoryDate=unit.theoryDate||reference.theoryDate||'';}
+   let addedPart=false;
+   for(const part of unit.parts||[]){
+    const proof=reference.parts?.find(row=>row.id===part.id);
+    if(proof?.done&&!part.progressEditedAt&&!part.done){part.done=true;addedPart=true;}
+   }
+   if(reference.parts?.some(part=>part.done)&&(addedPart||unit.blocksCompleted===undefined)){
+    const theoryParts=unit.parts.filter(part=>part.done&&(unit.id!=='dcon-u-2'||part.number<=24));
+    unit.blocksCompleted=theoryParts.length;
+    unit.completedBlocks=theoryParts.map(part=>part.number);
+   }
+   if(unit.id==='dcon-u-2')unit.exerciseVideoDone=!!unit.parts.find(part=>part.number===25)?.done;
+  }
+ }
+}
 function combineUnit(template,prior){
  if(!prior)return copy(template);
  const out={...copy(prior),...copy(template)};
@@ -141,6 +167,9 @@ function migrate(raw,seed=false){
    checkpoints:copy(prior.checkpoints||{}),notebooks:copy(prior.notebooks||[])});
  }
  if(seed)seedProgress(active);
+ // Também reconhecer o backup fornecido em navegadores com confirmações antigas.
+ // Aplicar uma única vez; reabertura, nuvem antiga ou versão posterior não reativam checks desfeitos.
+ if(out.imbituba?.confirmedBackupVersion!==CONFIRMED_BACKUP_VERSION)applyConfirmedBackup(active);
  out.subjects=active;
  out.archivedSubjects=mergeArchived(out.archivedSubjects,previous.filter(s=>!ACTIVE_SUBJECT_IDS.includes(s.id)));
  out.sessions=Array.isArray(out.sessions)?out.sessions:[];
@@ -163,7 +192,8 @@ function migrate(raw,seed=false){
  out.version=1;
  out.imbituba={...out.imbituba,version:VERSION,focus:FOCUS,role:'Analista Legislativo',board:'FAFIPA',
   editalStatus:'Ainda não publicado',activeIds:[...ACTIVE_SUBJECT_IDS],slotMinutes:60,
-  baselineProgressSource:'Backup fornecido pelo usuário em 04/12/2026; sem sessões ou horas fabricadas.'};
+  baselineProgressSource:'Backup fornecido pelo usuário em 04/12/2026; sem sessões ou horas fabricadas.',
+  confirmedBackupVersion:CONFIRMED_BACKUP_VERSION};
  return migrateCycle(out);
 }
 export function initialState(){
@@ -199,6 +229,10 @@ export function setPart(state,sid,uid,pid,done,date=isoToday()){
  unit.theoryDone=unit.parts.every(p=>p.done);unit.theoryDate=unit.theoryDone?(unit.theoryDate||date):'';
  unit.blocksCompleted=unit.parts.filter(p=>p.done).length;
  unit.completedBlocks=unit.parts.filter(p=>p.done).map(p=>p.number);
+ if(uid==='dcon-u-2'){
+  unit.blocksCompleted=unit.parts.filter(p=>p.done&&p.number<=24).length;
+  unit.exerciseVideoDone=!!unit.parts.find(p=>p.number===25)?.done;
+ }
  unit.progressEditedAt=new Date().toISOString();
  studyEvent(out,sid,uid,pid,!!done,date);return out;
 }

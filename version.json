@@ -1,7 +1,7 @@
 {
-  "build": "4.0.0-imbituba-20261204",
-  "family": "v4.0.0",
-  "publishedAt": "2026-12-04",
+  "build": "4.0.1-imbituba-progresso-20261205",
+  "family": "v4.0.1",
+  "publishedAt": "2026-12-05",
   "channel": "camara-imbituba",
   "activeCompetition": "Câmara de Imbituba",
   "role": "Analista Legislativo",
