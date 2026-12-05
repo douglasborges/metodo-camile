@@ -5,8 +5,8 @@
 <g fill="#ffd75e">
 <ellipse rx="18" ry="54" transform="rotate(0) translate(0 -70)"/><ellipse rx="18" ry="54" transform="rotate(45) translate(0 -70)"/><ellipse rx="18" ry="54" transform="rotate(90) translate(0 -70)"/><ellipse rx="18" ry="54" transform="rotate(135) translate(0 -70)"/><ellipse rx="18" ry="54" transform="rotate(180) translate(0 -70)"/><ellipse rx="18" ry="54" transform="rotate(225) translate(0 -70)"/><ellipse rx="18" ry="54" transform="rotate(270) translate(0 -70)"/><ellipse rx="18" ry="54" transform="rotate(315) translate(0 -70)"/>
 </g><circle r="58" fill="#5a3425"/><circle cx="-18" cy="-8" r="5" fill="#fff2e7"/><circle cx="18" cy="-8" r="5" fill="#fff2e7"/><path d="M-13 20 Q0 30 13 20" fill="none" stroke="#fff2e7" stroke-width="5" stroke-linecap="round"/></g>
-<text x="220" y="108" font-family="Inter,Arial,sans-serif" font-weight="800" font-size="54" fill="#fff7fc">MÉTODO ET</text>
-<text x="220" y="160" font-family="Inter,Arial,sans-serif" font-weight="600" font-size="30" fill="#f3c7ff">ESTUDOS DA CAMILE</text>
-<text x="220" y="204" font-family="Inter,Arial,sans-serif" font-size="22" fill="#ffd9ec">CGU · Auditoria e Fiscalização</text>
+<text x="220" y="108" font-family="Inter,Arial,sans-serif" font-weight="800" font-size="54" fill="#fff7fc">CAMILE KELLER</text>
+<text x="220" y="160" font-family="Inter,Arial,sans-serif" font-weight="600" font-size="30" fill="#f3c7ff">ANALISTA LEGISLATIVO</text>
+<text x="220" y="204" font-family="Inter,Arial,sans-serif" font-size="22" fill="#ffd9ec">CÂMARA DE IMBITUBA · FAFIPA</text>
 <circle cx="818" cy="75" r="31" fill="#a76ad7" opacity=".65"/><circle cx="778" cy="180" r="22" fill="#f2a5d2" opacity=".65"/>
 </svg>

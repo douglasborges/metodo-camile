@@ -100,6 +100,13 @@
 
   function hasMeaningfulLocalData(state) {
     if (!isMetodoETState(state)) return false;
+    // As confirmações iniciais da Camile não substituem um diário pessoal remoto.
+    if (state.imbituba && !state.sessions.length && !(state.studyEvents || []).length &&
+        !(state.reviews?.entries || []).length && !(state.legislation?.sessions || []).length &&
+        !state.imbitubaCycle?.index && !state.imbitubaCycle?.minutesInPosition &&
+        !(state.imbitubaCycle?.transitions || []).length &&
+        !(state.subjects || []).some(subject => (subject.units || []).some(unit =>
+          unit.progressEditedAt || unit.studiedTopic || (unit.parts || []).some(part => part.progressEditedAt)))) return false;
     if (state.sessions?.length || state.imports?.length || state.reminders?.length) return true;
     if (Number(state.cycle?.index || 0) !== 0 || Number(state.cycle?.minutes || 0) !== 0) return true;
     return (state.subjects || []).some(subject =>
@@ -359,15 +366,38 @@
 
   function applyRemoteState(remote) {
     if (!isMetodoETState(remote.state)) throw new Error('O estado remoto da Método ET é inválido.');
+    if (typeof window.__CAMILE_PREPARE_STATE__ !== 'function' || typeof window.__CAMILE_MERGE_STATES__ !== 'function') {
+      throw new Error('O planejamento da Camile ainda está carregando. Aguarde e tente sincronizar novamente.');
+    }
+    const previousRaw = localStorage.getItem(STORE_KEY) || '';
+    const local = parseState(previousRaw);
+    const preparedRemote = window.__CAMILE_PREPARE_STATE__(remote.state);
+    const localIsCurrent = Boolean(local?.imbituba);
+    const remoteIsLegacy = !remote.state.imbituba;
+    // Uma cópia antiga nunca reinicia o ciclo, as revisões ou os checks novos.
+    const primary = localIsCurrent && remoteIsLegacy ? local : preparedRemote;
+    const secondary = localIsCurrent && remoteIsLegacy ? preparedRemote : local;
+    const merged = secondary && isMetodoETState(secondary)
+      ? window.__CAMILE_MERGE_STATES__(primary, secondary) : preparedRemote;
+    const nextRaw = JSON.stringify(merged);
+    const needsUpload = !READ_ONLY && nextRaw !== JSON.stringify(remote.state);
     suppressLocalSignal = true;
-    try { nativeSetItem.call(localStorage, STORE_KEY, JSON.stringify(remote.state)); }
+    try {
+      if (previousRaw && previousRaw !== nextRaw) {
+        nativeSetItem.call(localStorage, 'metodo-et:camile:before-drive-replace:' + Date.now(), previousRaw);
+      }
+      nativeSetItem.call(localStorage, STORE_KEY, nextRaw);
+    }
     finally { suppressLocalSignal = false; }
     saveMeta({
-      everSynced: true, dirty: false, lastSyncAt: nowISO(),
-      localUpdatedAt: remote.updatedAt || nowISO(), lastRemoteUpdatedAt: remote.updatedAt || nowISO()
+      everSynced: true, dirty: needsUpload, lastSyncAt: nowISO(),
+      localUpdatedAt: merged.updatedAt || remote.updatedAt || nowISO(),
+      lastRemoteUpdatedAt: remote.updatedAt || nowISO()
     });
-    setUI('synced', 'Dados do Google Drive aplicados. Atualizando a tela…');
-    setTimeout(() => location.reload(), 250);
+    window.dispatchEvent(new Event('metodo-et-state-applied'));
+    setUI(needsUpload ? 'dirty' : 'synced', needsUpload
+      ? 'Histórico conciliado; enviando o planejamento atualizado ao Drive.'
+      : 'Dados do Google Drive aplicados com o histórico preservado.');
   }
 
   function chooseRemoteOnConflict(message) {
@@ -382,6 +412,11 @@
     const localMs = validDateMs(meta.localUpdatedAt || localState.updatedAt);
     const lastRemoteMs = validDateMs(meta.lastRemoteUpdatedAt);
     const dirty = Boolean(meta.dirty);
+
+    if (localState.imbituba && !remote.state.imbituba) {
+      applyRemoteState(remote);
+      return;
+    }
 
     if (!meta.everSynced) {
       if (hasMeaningfulLocalData(localState)) {
@@ -414,6 +449,7 @@
       return;
     }
     syncing = true;
+    let completed = false;
     setUI(interactiveAuth ? 'connecting' : 'syncing', interactiveAuth ? 'Abrindo sua conta Google…' : 'Sincronizando seus estudos…');
     try {
       if (!accessToken || Date.now() >= tokenExpiresAt) await requestToken(interactiveAuth, forceAccountPicker);
@@ -423,7 +459,7 @@
       if (READ_ONLY) {
         if (!file) throw new Error('Nenhum backup do iPhone foi encontrado neste Drive. Sincronize primeiro pelo iPhone.');
         const remote = await downloadRemoteFile(file);
-        if (!isMetodoETState(remote.state)) throw new Error('Backup remoto do IMA inválido.');
+        if (!isMetodoETState(remote.state)) throw new Error('Backup remoto da Camile inválido.');
         const local = parseState();
         const freshRemote = validDateMs(remote.updatedAt || file.modifiedTime) > validDateMs(meta.lastRemoteUpdatedAt) + 500;
         // Evitar loop de reload quando o iPhone ainda tem schema antigo: após a
@@ -436,7 +472,8 @@
           localUpdatedAt:local?.updatedAt||nowISO(),lastRemoteUpdatedAt:remote.updatedAt||file.modifiedTime||nowISO()});
       } else if(!file)await createRemoteFile();
       else await reconcile(file, { initial });
-      setUI('synced', `Última sincronização: ${new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })}.`);
+      setUI(meta.dirty ? 'dirty' : 'synced', meta.dirty ? 'Planejamento atualizado salvo; concluindo a sincronização.' : `Última sincronização: ${new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })}.`);
+      completed = true;
     } catch (error) {
       const message = String(error?.message || error || 'Falha ao sincronizar.');
       if (/sessão do Google expirou|autorizar|token|auth|origin|oauth|popup|interaction|consent|account|closed/i.test(message)) {
@@ -449,7 +486,10 @@
         setUI('error', message);
       }
       console.error('[Método ET Drive Sync · StudyOS architecture]', error);
-    } finally { syncing = false; }
+    } finally {
+      syncing = false;
+      if (completed && !READ_ONLY && meta.dirty && accessToken && Date.now() < tokenExpiresAt && navigator.onLine) scheduleUpload();
+    }
   }
 
   async function handleSyncButton() {
@@ -504,6 +544,10 @@
   function boot() {
     if(!READ_ONLY)patchLocalStorage();
     mountButton();
+    if (!READ_ONLY && window.__CAMILE_CURRICULUM_MIGRATED__) {
+      saveMeta({dirty:true});
+      window.__CAMILE_CURRICULUM_MIGRATED__ = false;
+    }
     if (!navigator.onLine) setUI('offline', 'Sem internet. Seus registros continuam salvos localmente.');
     else if (READ_ONLY) setUI('auth', 'Modo consulta no Mac: conecte o mesmo Google Drive do iPhone para atualizar a visualização.');
     else if (meta.dirty) setUI('dirty', 'Há alterações locais esperando sincronização.');
